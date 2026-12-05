@@ -13,18 +13,20 @@ export default async function RootLayout({ children }) {
     <html lang="fa" dir="rtl">
       <body>
         <Providers categories={categories}>
-          {/* هدر: بالای همه صفحات */}
-          <Header />
-
-          {/* بدنه: ساید‌بار + محتوای هر صفحه */}
-          <div className="flex max-w-7xl mx-auto w-full px-4 sm:px-6">
-            <SideBar />
-            <main className="flex-1 min-w-0">{children}</main>
-          </div>
-
-          {/* فوتر: پایین همه صفحات */}
-          <Footer />
+           <Header />
+  <div className="flex items-start min-h-[calc(100vh-4rem)] bg-gray-50 dark:bg-slate-950">
+    <SideBar />
+    <main className="flex-1 min-w-0 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6">
+      {children}
+    </main>
+  </div>
+  <Footer />
         </Providers>
+          <script
+      dangerouslySetInnerHTML={{
+        __html: `(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}if(t==='dark'){document.documentElement.classList.add('dark')}}catch(e){}})();`,
+      }}
+    />
       </body>
     </html>
   );

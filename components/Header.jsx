@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { reciveUserResponse } from "@/redux/user/action";
 import { useCategories } from "@/context/CategoriesContext";
 import { searchProducts } from "@/services/getProducts";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Header() {
   const categories = useCategories();
@@ -118,7 +119,11 @@ useEffect(() => {
       )}
 
       <header className="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-gray-200 shadow-sm">
+     
         <div className="flex items-center gap-3 px-4 sm:px-6 h-16 max-w-7xl mx-auto">
+           <div className="flex items-center gap-1">
+  <ThemeToggle />
+</div>
           {/* لوگو */}
           <Link href="/" className="flex items-center gap-2 shrink-0">
             <span className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-500 text-white flex items-center justify-center font-black text-lg shadow-md">
@@ -231,15 +236,16 @@ useEffect(() => {
             <div ref={menuRef} className="relative shrink-0">
               {/* دکمه نام کاربر */}
               <button
+              type="button"
                 onClick={() => setMenuOpen(!menuOpen)}
-                className="flex items-center gap-2 h-10 px-3 sm:px-4 rounded-full bg-blue-50 hover:bg-blue-100 border border-blue-100 transition"
+                className="flex items-center gap-2 h-10 px-3 rounded-xl border transition active:scale-95 bg-slate-100 border-slate-200 text-slate-700 hover:border-blue-300 hover:text-blue-600 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100 dark:hover:border-slate-600 dark:hover:text-white"
               >
-                <span className="w-7 h-7 rounded-full bg-gradient-to-tr from-blue-600 to-cyan-500 text-white flex items-center justify-center text-xs font-black">
-                  {user.name?.charAt(0) || "U"}
-                </span>
-                <span className="hidden sm:block text-sm font-bold text-gray-800 max-w-24 truncate">
-                  {user.name}
-                </span>
+                <span className="w-7 h-7 rounded-full bg-gradient-to-tr from-blue-600 to-cyan-500 text-white flex items-center justify-center text-sm font-black">
+    {user.name?.charAt(0)}
+  </span>
+  <span className="text-sm font-bold">
+    {user.name}
+  </span>
                 <svg
                   className={`w-4 h-4 text-gray-500 transition-transform duration-200 ${
                     menuOpen ? "rotate-180" : ""

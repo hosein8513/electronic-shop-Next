@@ -6,6 +6,7 @@ import { Provider } from "react-redux";
 import store from "@/redux/store";
 import { CategoriesProvider } from "@/context/CategoriesContext";
 import { loadCart } from "@/redux/cart/action";
+import ThemeProvider from "./ThemeProvider";
 
 function CartLoader() {
   const dispatch = useDispatch();
@@ -21,10 +22,12 @@ function CartLoader() {
 export default function Providers({ children, categories }) {
   return (
     <Provider store={store}>
-      <CategoriesProvider categories={categories}>
-        <CartLoader />
-        {children}
-      </CategoriesProvider>
+      <ThemeProvider>
+        <CategoriesProvider categories={categories}>
+          {/* CartLoader و children مثل قبل */}
+          {children}
+        </CategoriesProvider>
+      </ThemeProvider>
     </Provider>
   );
 }

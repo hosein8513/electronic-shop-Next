@@ -1,104 +1,153 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { useCategories } from "@/context/CategoriesContext";
 
-export default function Sidebar() {
+// آیکون ساده بر اساس اسم دسته
+function getIcon(name = "") {
+  if (name.includes("موبایل") || name.includes("گوشی")) return "📱";
+  if (name.includes("لپ‌تاپ") || name.includes("لپتاپ")) return "💻";
+  if (name.includes("هدفون") || name.includes("صوتی")) return "🎧";
+  if (name.includes("ساعت")) return "⌚";
+  if (name.includes("بازی") || name.includes("کنسول")) return "🎮";
+  if (name.includes("تبلت")) return "📲";
+  if (name.includes("دوربین")) return "📷";
+  if (name.includes("جانبی")) return "🔌";
+  return "🛍️";
+}
+
+export default function SideBar() {
   const categories = useCategories();
-  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
     <>
-      {/* دکمه همبرگر - فقط موبایل */}
-      <button
-        onClick={() => setOpen(true)}
-        aria-label="باز کردن منو"
-        className="lg:hidden fixed bottom-5 right-5 z-30 p-3 rounded-full bg-blue-600 text-white shadow-lg shadow-blue-300 hover:bg-blue-700 transition"
-      >
-        <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-          <path strokeLinecap="round" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
-
-      {/* اورلی موبایل */}
-      {open && (
-        <div
-          onClick={() => setOpen(false)}
-          className="fixed inset-0 z-40 bg-black/40 lg:hidden transition-opacity"
-        />
-      )}
-
-      <aside
-        className={`fixed lg:sticky top-16 lg:top-20 right-0 z-50 lg:z-0 h-[calc(100vh-4rem)] w-72 shrink-0
-          bg-white border-l border-gray-200 p-5 overflow-y-auto
-          transition-transform duration-300 ease-in-out
-          ${open ? "translate-x-0" : "translate-x-full"} lg:translate-x-0`}
-      >
-        <div className="flex items-center justify-between mb-5">
-          <h2 className="font-bold text-gray-800">دسته‌بندی‌ها</h2>
-          <button
-            onClick={() => setOpen(false)}
-            className="lg:hidden p-1 rounded-md hover:bg-gray-100"
-            aria-label="بستن منو"
+      {/* موبایل: چیپ‌های افقی اسکرولی */}
+      <div className="lg:hidden w-full overflow-x-auto border-b border-gray-100 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 flex gap-2 sticky top-16 z-30">
+        <Link
+          href="/products"
+          className={`shrink-0 text-xs font-bold px-4 py-2 rounded-full border transition ${
+            pathname === "/products"
+              ? "bg-blue-600 border-blue-600 text-white"
+              : "bg-gray-50 dark:bg-slate-800 border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-300"
+          }`}
+        >
+          همه
+        </Link>
+        <Link
+          href="/sale"
+          className="shrink-0 text-xs font-black px-4 py-2 rounded-full bg-gradient-to-l from-orange-500 to-rose-500 text-white shadow-sm"
+        >
+          🍂 حراج پاییزه
+        </Link>
+        {categories.map((cat) => (
+          <Link
+            key={cat.id}
+            href={cat.path}
+            className={`shrink-0 text-xs font-bold px-4 py-2 rounded-full border transition ${
+              pathname === cat.path
+                ? "bg-blue-600 border-blue-600 text-white"
+                : "bg-gray-50 dark:bg-slate-800 border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-300"
+            }`}
           >
-            ✕
-          </button>
+            {cat.name}
+          </Link>
+        ))}
+      </div>
+
+      {/* دسکتاپ: چسبیده به راست و هدر */}
+      <aside className="hidden lg:flex w-72 shrink-0 flex-col bg-white dark:bg-slate-900 border-l border-gray-100 dark:border-slate-800 sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto">
+        {/* تیتر */}
+        <div className="flex items-center gap-2.5 px-5 pt-6 pb-4">
+          <span className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-500 text-white flex items-center justify-center shadow-md shadow-blue-200 dark:shadow-none">
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+              <path strokeLinecap="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </span>
+          <div>
+            <p className="font-black text-sm text-gray-800 dark:text-slate-100">دسته‌بندی‌ها</p>
+            <p className="text-[11px] text-gray-400 dark:text-slate-500">بر اساس نیازت انتخاب کن</p>
+          </div>
         </div>
 
-        <nav className="space-y-1.5">
-          {categories.map((cat) => (
-            <Link
-              key={cat.id}
-              href={cat.path}
-              onClick={() => setOpen(false)}
-              className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-gray-700
-                hover:bg-gradient-to-l hover:from-blue-50 hover:to-cyan-50 hover:text-blue-700
-                border border-transparent hover:border-blue-100 transition group"
-            >
-              <span className="flex items-center gap-3">
-                <span className="text-lg">{cat.icon}</span>
-                {cat.name}
-              </span>
-              <span className="text-xs text-gray-400 group-hover:text-blue-700 transition">
-                ←
-              </span>
-            </Link>
-          ))}
+        {/* لیست دسته‌ها */}
+        <nav className="px-3 space-y-1">
+          {categories.map((cat) => {
+            const active = pathname === cat.path;
+            return (
+              <Link
+                key={cat.id}
+                href={cat.path}
+                className={`group flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold transition ${
+                  active
+                    ? "bg-gradient-to-l from-blue-600 to-cyan-500 text-white shadow-md shadow-blue-200 dark:shadow-none"
+                    : "text-gray-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-slate-800 hover:text-blue-700 dark:hover:text-white"
+                }`}
+              >
+                <span className="flex items-center gap-2.5">
+                  <span className={`text-base ${active ? "" : "grayscale-[0.2]"}`}>
+                    {getIcon(cat.name)}
+                  </span>
+                  {cat.name}
+                </span>
+                <svg
+                  className={`w-4 h-4 transition ${active ? "text-white" : "text-gray-300 dark:text-slate-600 group-hover:text-blue-400 group-hover:-translate-x-0.5"}`}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  viewBox="0 0 24 24"
+                >
+                  <path strokeLinecap="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </Link>
+            );
+          })}
         </nav>
 
-        {/* بنر تخفیف */}
+        {/* جداکننده */}
+        <div className="mx-5 my-4 border-t border-dashed border-gray-200 dark:border-slate-700"></div>
 
-<Link
-  href="/sale"
-  className="group relative block overflow-hidden bg-gradient-to-l from-orange-500 via-rose-500 to-pink-500 rounded-3xl p-6 sm:p-8 text-white shadow-lg shadow-orange-200 hover:shadow-2xl hover:shadow-orange-300 hover:scale-[1.02] transition-all duration-300"
->
-  {/* دایره‌های تزئینی پس‌زمینه */}
-  <span className="absolute -top-8 -left-8 w-32 h-32 rounded-full bg-white/10 group-hover:scale-125 transition-transform duration-500"></span>
-  <span className="absolute -bottom-10 -right-6 w-40 h-40 rounded-full bg-white/10 group-hover:scale-110 transition-transform duration-500"></span>
+        {/* دسترسی سریع */}
+        <p className="px-5 mb-2 text-[11px] font-black text-gray-400 dark:text-slate-500">دسترسی سریع</p>
+        <nav className="px-3 space-y-1 pb-3">
+          <Link
+            href="/products"
+            className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-bold text-gray-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-slate-800 hover:text-blue-700 dark:hover:text-white transition"
+          >
+            🗂️ همه محصولات
+          </Link>
+          <Link
+            href="/favorites"
+            className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-bold text-gray-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-slate-800 hover:text-blue-700 dark:hover:text-white transition"
+          >
+            ❤️ علاقه‌مندی‌ها
+          </Link>
+          <Link
+            href="/cart"
+            className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-bold text-gray-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-slate-800 hover:text-blue-700 dark:hover:text-white transition"
+          >
+            🛒 سبدخرید
+          </Link>
+        </nav>
 
-  <div className="relative">
-    {/* بج حراج */}
-    <span className="inline-flex items-center gap-1.5 bg-white/20 backdrop-blur text-xs sm:text-sm font-black px-3 py-1.5 rounded-full mb-3">
-      🍂 فقط تا پایان پاییز
-    </span>
-
-    <p className="text-2xl sm:text-4xl font-black drop-shadow">
-      حراج پاییزه
-    </p>
-    <p className="text-sm sm:text-base text-orange-100 mt-2 leading-relaxed">
-      تا ٪۵۰ تخفیف روی محصولات منتخب
-    </p>
-
-    {/* دکمه مشاهده */}
-    <span className="inline-flex items-center gap-2 mt-4 bg-white text-orange-600 text-sm font-black px-5 py-2.5 rounded-full shadow-md group-hover:gap-3 group-hover:bg-orange-50 transition-all duration-300">
-      مشاهده تخفیف‌ها
-      <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
-        <path strokeLinecap="round" d="M15 19l-7-7 7-7" />
-      </svg>
-    </span>
-  </div>
-</Link>
+        {/* کارت حراج پایین سایدبار */}
+        <div className="mt-auto p-4">
+          <Link
+            href="/sale"
+            className="group relative block overflow-hidden rounded-2xl bg-gradient-to-l from-orange-500 via-rose-500 to-pink-500 p-4 text-white shadow-lg shadow-orange-200 dark:shadow-none hover:shadow-xl transition"
+          >
+            <span className="absolute -top-6 -left-6 w-20 h-20 rounded-full bg-white/10 group-hover:scale-125 transition-transform duration-500"></span>
+            <p className="relative text-sm font-black">🍂 حراج پاییزه</p>
+            <p className="relative text-[11px] text-orange-100 mt-0.5">تا ٪۵۰ تخفیف</p>
+            <span className="relative inline-flex items-center gap-1 mt-2.5 bg-white text-orange-600 text-[11px] font-black px-3 py-1.5 rounded-full">
+              مشاهده
+              <svg className="w-3 h-3" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
+                <path strokeLinecap="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </span>
+          </Link>
+        </div>
       </aside>
     </>
   );
