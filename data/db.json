@@ -1,75 +1,69 @@
 {
-"products":[
-  {
-    "id": 1,
-"title": "گوشی سامسونگ Galaxy S24 Ultra",
-    "category": "موبایل",
-    "description":
-      "پرچمدار سامسونگ با نمایشگر ۶.۸ اینچی، دوربین ۲۰۰ مگاپیکسلی و تراشه اسنپدراگون ۸ نسل ۳؛ انتخابی فوق‌العاده برای عکاسی حرفه‌ای.",
-    "price": 89500000,
-     "discount": 20,
-     "brand":"سامسونگ",
-    "image": "/images/s24.jpg",
-    "rating": 4.8
-  },
-  {
-    "id": 2,
-    "title": "لپ‌تاپ اپل MacBook Air M3",
-    "category": "لپ‌تاپ",
-    "description":
-      "سبک، بی‌صدا و قدرتمند با تراشه M3 اپل و ۱۸ ساعت عمر باتری؛ همراه ایده‌آل برای کار و طراحی.",
-    "price": 78000000,
-    "brand":"اپل",
-    "image": "/images/macbook air m3.jpg",
-    "rating": 4.9
-  },
-  {
-    "id": 3,
-    "title": "هدفون بی‌سیم Sony WH-1000XM5",
-    "category": "لوازم جانبی",
-    "description":
-      "بهترین نویزکنسلینگ بازار با کیفیت صدای خیره‌کننده و ۳۰ ساعت پخش موسیقی؛ برای تمرکز بیشتر و لذت شنیداری عمیق‌تر.",
-    "price": 19500000,
-    "brand":"سونی",
-    "image": "/images/Sony WH-1000XM5.jpg",
-    "rating": 4.7
-  },
-  {
-    "id": 4,
-    "title": "گوشی شیائومی Redmi Note 13 Pro",
-    "category": "موبایل",
-    "description":
-      "ارزش خرید بی‌نظیر با دوربین ۲۰۰ مگاپیکسلی، نمایشگر AMOLED ۱۲۰ هرتز و شارژ سریع ۶۷ وات.",
-    "price": 16800000,
-    "brand":"شیائومی",
-    "image": "/images/Redmi Note 13 Pro.jpg",
-    "rating": 4.5
-  },
-  {
-    "id": 5,
-    "title": "لپ‌تاپ گیمینگ ASUS ROG Strix G16",
-    "category": "لپ‌تاپ",
-    "description":
-      "غول گیمینگ با گرافیک RTX 4070 و نمایشگر ۱۶۵ هرتز؛ تجربه‌ای روان از بازی‌های نسل جدید.",
-    "price": 112000000,
-    "discount":10,
-    "brand":"ایسوس",
-    "image": "/images/ASUS ROG Strix G16.jpg",
-    "rating": 4.6
-  },
-  {
-    "id": 6,
-    "title": "ساعت هوشمند اپل Watch Series 9",
-    "category": "لوازم جانبی",
-    "description":
-      "ردیابی سلامت پیشرفته، نمایشگر همیشه روشن و اتصال سریع‌تر؛ دستیار هوشمند مچ دست شما.",
-    "price": 32000000,
-    "brand":"اپل",
-    "image": "/images/Watch Series 9.jpg",
-    "rating": 4.8
-  }
-],
- "categories": [
+  "products": [
+    {
+      "id": 1,
+      "title": "گوشی سامسونگ Galaxy S24 Ultra",
+      "category": "موبایل",
+      "description": "پرچمدار سامسونگ با نمایشگر ۶.۸ اینچی، دوربین ۲۰۰ مگاپیکسلی و تراشه اسنپدراگون ۸ نسل ۳؛ انتخابی فوق‌العاده برای عکاسی حرفه‌ای.",
+      "price": 89500000,
+      "discount": 20,
+      "brand": "سامسونگ",
+      "image": "/images/s24.jpg",
+      "rating": 4.8
+    },
+    {
+      "id": 2,
+      "title": "لپ‌تاپ اپل MacBook Air M3",
+      "category": "لپ‌تاپ",
+      "description": "سبک، بی‌صدا و قدرتمند با تراشه M3 اپل و ۱۸ ساعت عمر باتری؛ همراه ایده‌آل برای کار و طراحی.",
+      "price": 78000000,
+      "brand": "اپل",
+      "image": "/images/macbook air m3.jpg",
+      "rating": 4.9
+    },
+    {
+      "id": 3,
+      "title": "هدفون بی‌سیم Sony WH-1000XM5",
+      "category": "لوازم جانبی",
+      "description": "بهترین نویزکنسلینگ بازار با کیفیت صدای خیره‌کننده و ۳۰ ساعت پخش موسیقی؛ برای تمرکز بیشتر و لذت شنیداری عمیق‌تر.",
+      "price": 19500000,
+      "brand": "سونی",
+      "image": "/images/Sony WH-1000XM5.jpg",
+      "rating": 4.7
+    },
+    {
+      "id": 4,
+      "title": "گوشی شیائومی Redmi Note 13 Pro",
+      "category": "موبایل",
+      "description": "ارزش خرید بی‌نظیر با دوربین ۲۰۰ مگاپیکسلی، نمایشگر AMOLED ۱۲۰ هرتز و شارژ سریع ۶۷ وات.",
+      "price": 16800000,
+      "brand": "شیائومی",
+      "image": "/images/Redmi Note 13 Pro.jpg",
+      "rating": 4.5
+    },
+    {
+      "id": 5,
+      "title": "لپ‌تاپ گیمینگ ASUS ROG Strix G16",
+      "category": "لپ‌تاپ",
+      "description": "غول گیمینگ با گرافیک RTX 4070 و نمایشگر ۱۶۵ هرتز؛ تجربه‌ای روان از بازی‌های نسل جدید.",
+      "price": 112000000,
+      "discount": 10,
+      "brand": "ایسوس",
+      "image": "/images/ASUS ROG Strix G16.jpg",
+      "rating": 4.6
+    },
+    {
+      "id": 6,
+      "title": "ساعت هوشمند اپل Watch Series 9",
+      "category": "لوازم جانبی",
+      "description": "ردیابی سلامت پیشرفته، نمایشگر همیشه روشن و اتصال سریع‌تر؛ دستیار هوشمند مچ دست شما.",
+      "price": 32000000,
+      "brand": "اپل",
+      "image": "/images/Watch Series 9.jpg",
+      "rating": 4.8
+    }
+  ],
+  "categories": [
     {
       "id": 1,
       "name": "موبایل",
@@ -104,6 +98,53 @@
       "name": "Javad",
       "email": "j@g.com",
       "password": "123456"
+    }
+  ],
+  "reviews": [
+    {
+      "id": 5,
+      "productId": 4,
+      "userId": "1",
+      "userName": "Hosein",
+      "rating": 4,
+      "text": "سرعت خیلی خوبی نداره ولی در کل راضیم",
+      "createdAt": "2026-12-06T17:52:22.866Z"
+    },
+    {
+      "id": 1,
+      "productId": 1,
+      "userId": 1,
+      "userName": "علی محمدی",
+      "rating": 5,
+      "text": "واقعاً از خریدم راضی‌ام. بسته‌بندی تمیز بود و ارسال هم سریع‌تر از چیزی که فکر می‌کردم رسید.",
+      "createdAt": "2026-11-20T10:30:00.000Z"
+    },
+    {
+      "id": 2,
+      "productId": 1,
+      "userId": 2,
+      "userName": "سارا رضایی",
+      "rating": 4,
+      "text": "کیفیتش خوبه و قیمتش با تخفیف خیلی به‌صرفه شد. فقط کاش رنگ‌بندی بیشتری داشت.",
+      "createdAt": "2026-11-25T14:15:00.000Z"
+    },
+    {
+      "id": 3,
+      "productId": 2,
+      "userId": 3,
+      "userName": "امیر حسینی",
+      "rating": 5,
+      "text": "اورجینال بود و گارانتی هم داخل جعبه بود. پشتیبانی هم سوالم رو سریع جواب داد.",
+      "createdAt": "2026-11-28T09:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "productId": 2,
+      "userId": 1,
+      "userName": "علی محمدی",
+      "rating": 3,
+      "text": "محصول بدی نیست ولی باتریش کمی زودتر از انتظارم خالی می‌کنه. در کل با این قیمت می‌ارزه.",
+      "createdAt": "2026-12-01T18:45:00.000Z"
     }
   ]
 }

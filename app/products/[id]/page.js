@@ -3,6 +3,7 @@ import AddToCart from "@/components/AddToCart";
 import { getProductById, getProducts } from "@/services/getProducts";
 import ProductCard from "@/components/Productcard";
 import Price from "@/components/Price";
+import ProductReviews from "@/components/ProductReview";
 
 export default async function ProductPage({ params }) {
   const { id } = await params;
@@ -97,6 +98,7 @@ export default async function ProductPage({ params }) {
             {/* ★ دکمه‌های اکشن */}
             <AddToCart product={product} />
           </div>
+          <ProductReviews productId={product.id}/>
         </div>
 
         {/* محصولات مشابه */}

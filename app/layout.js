@@ -10,7 +10,7 @@ export default async function RootLayout({ children }) {
   const categories = await getCategories();
 
   return (
-    <html lang="fa" dir="rtl">
+    <html lang="fa" dir="rtl" suppressHydrationWarning>
       <body>
         <Providers categories={categories}>
            <Header />
