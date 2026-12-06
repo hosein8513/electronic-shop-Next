@@ -24,7 +24,7 @@ export default function SideBar() {
   return (
     <>
       {/* موبایل: چیپ‌های افقی اسکرولی */}
-      <div className="lg:hidden w-full overflow-x-auto border-b border-gray-100 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 flex gap-2 sticky top-16 z-30">
+      <div className="lg:hidden w-full overflow-x-auto border-b border-gray-100 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 flex gap-2 z-30">
         <Link
           href="/products"
           className={`shrink-0 text-xs font-bold px-4 py-2 rounded-full border transition ${

@@ -13,15 +13,15 @@ export default async function RootLayout({ children }) {
     <html lang="fa" dir="rtl" suppressHydrationWarning>
       <body>
         <Providers categories={categories}>
-           <Header />
-  <div className="flex items-start min-h-[calc(100vh-4rem)] bg-gray-50 dark:bg-slate-950">
+  <Header />
+  <div className="flex flex-col lg:flex-row items-stretch min-h-[calc(100vh-4rem)] bg-gray-50 dark:bg-slate-950 overflow-x-clip">
     <SideBar />
-    <main className="flex-1 min-w-0 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6">
+    <main className="flex-1 min-w-0 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 overflow-x-clip">
       {children}
     </main>
   </div>
   <Footer />
-        </Providers>
+</Providers>
           <script
       dangerouslySetInnerHTML={{
         __html: `(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}if(t==='dark'){document.documentElement.classList.add('dark')}}catch(e){}})();`,
