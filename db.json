@@ -1,0 +1,18 @@
+{
+  "users": [
+    {
+      "id": "91f2a97e-95ba-44d1-b82d-e94262583ab6",
+      "name": "علی محمدی",
+      "email": "a@g.com",
+      "password": "c4d4dbcfc3687c433870f9e0e427fdfe:07ad3458186c8a7c988551b0187bce71feb159d3e22d8a0b693d26c8018bcd051edbf325f2e5a7e6dfe557f6ccafed99a54793871a7161ae54c22e81f5c88a8b",
+      "createdAt": "2026-12-09T16:40:03.005Z"
+    },
+    {
+      "id": "de88e85b-e3c7-4166-9d8c-9c30592c9d97",
+      "name": "ali",
+      "email": "b@g.com",
+      "password": "4c8b7ea188b138b54ac136751437c667:35ddc8b6fdf1dfcfa921e24a37020c2f07645f275a09deef35fd14606be22c18824c1b0041bf9076e58d1e4508000810caf0abcd34acc8abcba8b17df0cb8cfb",
+      "createdAt": "2026-12-09T16:43:47.909Z"
+    }
+  ]
+}
